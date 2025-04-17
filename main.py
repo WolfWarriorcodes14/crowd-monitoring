@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from ultralytics import YOLO
 from sklearn.cluster import DBSCAN
-
+from flask import *
 
 def initialize_video_capture(video_path, width=800, height=600):
     """Initialize video capture and set resolution."""

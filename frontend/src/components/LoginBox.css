@@ -1,0 +1,10 @@
+.loginBox {
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50vw;
+    height: 50vh;
+    background-color: rgb(233, 214, 74);
+    flex-direction: column;
+}

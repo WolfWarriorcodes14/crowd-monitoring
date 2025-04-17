@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Heatmap Viewer</title>
+    <style>
+        #heatmapContainer {
+            width: 800px;
+            height: 600px;
+            border: 1px solid #ccc;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+<h2 style="text-align:center;">Live Heatmap</h2>
+<div id="heatmapContainer"></div>
+
+<script src="https://unpkg.com/heatmapjs@2.0.2/heatmap.min.js"></script>
+<script>
+    const heatmapInstance = h337.create({
+        container: document.getElementById('heatmapContainer'),
+        radius: 30,
+    });
+
+    async function fetchHeatmap() {
+        try {
+            const res = await fetch("/api/heatmap");
+            const data = await res.json();
+            heatmapInstance.setData(data);
+            console.log(data)
+        } catch (err) {
+            console.error("🔥 Error fetching heatmap data:", err);
+        }
+    }
+
+    setInterval(fetchHeatmap, 500);
+
+</script>
+</body>
+</html>
